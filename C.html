@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chess Kingdom</title>
+
+<style>
+
+body{margin:0;font-family:Tahoma,sans-serif;background:#0a0a0a;color:#fff;scroll-behavior:smooth}
+
+header{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#000,#1a1a1a,#000)}
+
+h1,h2{color:#d4af37}
+
+section{padding:70px 10%}
+
+.card{background:#151515;padding:20px;border-radius:15px;margin:10px;transition:.3s}
+
+.card:hover{transform:translateY(-8px);box-shadow:0 0 15px rgba(212,175,55,.4)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+
+.board{display:grid;grid-template-columns:repeat(8,60px);justify-content:center;margin:20px auto}
+
+.sq{width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:35px;cursor:pointer}
+
+.w{background:#f0d9b5;color:#000}.b{background:#b58863}
+
+.info,.quizbox,.cert{background:#151515;padding:20px;border-radius:15px;margin-top:20px}
+
+button{background:#d4af37;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:bold}
+
+input{width:100%;padding:12px;border-radius:10px;border:none}
+
+.progress{height:20px;background:#333;border-radius:10px;overflow:hidden}
+
+.bar{height:100%;width:0;background:#d4af37;transition:1s}
+
+footer{text-align:center;padding:20px;background:#111;color:#d4af37}
+
+.hidden{display:none}
+
+
+
+.timeline{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:12px;
+
+margin:20px 0;
+
+}
+
+
+
+.time-btn{
+
+background:#d4af37;
+
+color:black;
+
+padding:12px 18px;
+
+border:none;
+
+border-radius:12px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+.time-btn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 15px rgba(212,175,55,.6);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<script>
+
+window.onload=function(){
+
+alert("👑 مرحباً بك في Chess Kingdom");
+
+}
+
+</script>
+
+
+
+<header>
+
+<h1>♟️ Chess Kingdom</h1>
+
+<p>اكتشفي كيف يصنع الشطرنج قادة المستقبل</p>
+
+</header>
+
+
+
+<section>
+
+<h2>📜 تاريخ الشطرنج</h2>
+
+
+
+<div class="card">
+
+<h3>رحلة الشطرنج عبر الزمن</h3>
+
+<p>اضغطي على أي مرحلة لاستكشاف تاريخ الشطرنج.</p>
+
+</div>
+
+
+
+<div class="timeline">
+
+
+
+<button class="time-btn" onclick="showHistory('🇮🇳 الهند','نشأ الشطرنج في الهند خلال القرن السادس الميلادي وكان يعرف باسم تشاتورانجا. وكانت القطع تمثل فروع الجيش القديم مثل المشاة والفرسان والفيلة والعربات.')">
+
+الهند 🇮🇳
+
+</button>
+
+
+
+<button class="time-btn" onclick="showHistory('🇮🇷 فارس','انتقلت اللعبة إلى بلاد فارس وأصبح اسمها شطرنج. ومن هناك ظهرت عبارة شاه مات والتي تعني مات الملك.')">
+
+فارس 🇮🇷
+
+</button>
+
+
+
+<button class="time-btn" onclick="showHistory('🌍 العالم الإسلامي','ازدهر الشطرنج في الحضارة الإسلامية وأصبح جزءاً من الثقافة والعلوم والترفيه وانتشرت المؤلفات الخاصة به.')">
+
+العالم الإسلامي 🌍
+
+</button>
+
+
+
+<button class="time-btn" onclick="showHistory('🇪🇺 أوروبا','وصل الشطرنج إلى أوروبا في العصور الوسطى وتغيرت بعض قوانينه لتصبح اللعبة أسرع وأكثر إثارة.')">
+
+أوروبا 🇪🇺
+
+</button>
+
+
+
+<button class="time-btn" onclick="showHistory('♟️ العصر الحديث','أصبحت للشطرنج بطولات عالمية وقوانين موحدة كما دخلت في مجالات التعليم والذكاء الاصطناعي.')">
+
+العصر الحديث ♟️
+
+</button>
+
+
+
+</div>
+
+
+
+<div class="info">
+
+<h3 id="historyTitle">اضغطي على مرحلة من التاريخ</h3>
+
+<p id="historyText">ستظهر المعلومات هنا.</p>
+
+</div>
+
+
+
+</section>
+
+
+
+<section>
+
+
+
+<h2>👥 معلومات أساسية عن الشطرنج</h2>
+
+
+
+<div class="grid">
+
+
+
+<div class="card">
+
+<h3>🎯 هدف اللعبة</h3>
+
+<p>
+
+الهدف من الشطرنج هو تحقيق الكش مات للملك المنافس، أي وضعه في حالة تهديد لا يستطيع الهروب منها.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>👥 عدد اللاعبين</h3>
+
+<p>
+
+يلعب الشطرنج بين لاعبين اثنين، أحدهما بالقطع البيضاء والآخر بالقطع السوداء.
+
+</p>
+
+
+
+<img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?w=600"
+
+style="width:100%;border-radius:12px;margin-top:10px;">
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+<section>
+
+<h2>الرقعة التفاعلية ♟️</h2>
+
+<div class="card"
+
+onclick="this.innerHTML='♟️ تتكون الرقعة من 64 مربعاً (8×8)، وتتبادل اللونين الأبيض والأسود.'">
+
+اضغطي لاكتشاف سر الرقعة
+
+</div>
+
+<div class="board">
+
+<div class="sq w" onclick="piece('القلعة ♖','تتحرك أفقياً وعمودياً. مهمة جداً في الدفاع والهجوم.')">♖</div>
+
+<div class="sq b" onclick="piece('الحصان ♘','يتحرك بشكل حرف L. القطعة الوحيدة التي تستطيع القفز فوق القطع الأخرى.')">♘</div>
+
+<div class="sq w" onclick="piece('الفيل ♗','يتحرك قطرياً. كل فيل يبقى على لون واحد طوال المباراة.')">♗</div>
+
+<div class="sq b" onclick="piece('الوزير ♕','أقوى قطعة. يتحرك أفقياً وعمودياً وقطرياً ويجمع قوة القلعة والفيل.')">♕</div>
+
+<div class="sq w" onclick="piece('الملك ♔','أهم قطعة في اللعبة. يتحرك مربعاً واحداً في أي اتجاه. الهدف الأساسي هو حمايته من الكش مات.')">♔</div>
+
+<div class="sq b" onclick="piece('الفيل ♗','يتحرك قطرياً. كل فيل يبقى على لون واحد طوال المباراة.')">♗</div>
+
+<div class="sq w" onclick="piece('الحصان ♘','يتحرك بشكل حرف L. القطعة الوحيدة التي تستطيع القفز فوق القطع الأخرى.')">♘</div>
+
+<div class="sq b" onclick="piece('القلعة ♖','تتحرك أفقياً وعمودياً. مهمة جداً في الدفاع والهجوم.')">♖</div>
+
+
+
+<div class="sq b" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq w" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq b" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq w" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq b" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq w" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq b" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+<div class="sq w" onclick="piece('الجندي ♙','أضعف قطعة في البداية. إذا وصل لآخر الرقعة يمكن ترقيته إلى قطعة أقوى.')">♙</div>
+
+</div>
+
+<div class="info">
+
+<h3 id="pieceTitle">اضغطي على أي قطعة</h3>
+
+<p id="pieceInfo">ستظهر معلومات القطعة هنا.</p>
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+<div class="card">
+
+  
+
+  <div class="card">
+
+<h3>🎯 ما هو الكش مات؟</h3>
+
+<p>
+
+الكش مات هي الحالة التي يصبح فيها ملك الخصم مهدداً بالالتقاط، ولا يستطيع الهروب إلى أي مربع آمن أو حماية نفسه بأي قطعة أخرى.
+
+وعند حدوث الكش مات تنتهي المباراة مباشرة ويُعلن فوز اللاعب الآخر.
+
+</p>
+
+</div>
+
+
+
+<h2>🚨 مثال على الكش مات</h2>
+
+
+
+
+
+<p>
+
+اضغطي على الزر لمشاهدة وضعية كش مات حقيقية.
+
+</p>
+
+
+
+<button onclick="showMateBoard()">
+
+عرض الكش مات
+
+</button>
+
+
+
+<div id="mateBoard" class="hidden">
+
+
+
+<div style="
+
+display:grid;
+
+grid-template-columns:repeat(8,60px);
+
+width:480px;
+
+margin:20px auto;
+
+border:3px solid gold;
+
+">
+
+
+
+<!-- الصف 8 -->
+
+<div class="sq w"></div>
+
+<div class="sq b"></div>
+
+<div class="sq w">♘</div>
+
+<div class="sq b"></div>
+
+<div class="sq w"></div>
+
+<div class="sq b"></div>
+
+<div class="sq w"></div>
+
+<div class="sq b"></div>
+
+
+
+<!-- الصف 7 -->
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+
+
+<!-- الصف 6 -->
+
+<div class="sq w">♚</div>
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div>
+
+<div class="sq w"></div><div class="sq b"></div><div class="sq w"></div><div class="sq b"></div>
+
+
+
+<!-- الصف 5 -->
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+
+
+<!-- الصف 4 -->
+
+<div class="sq w"></div><div class="sq b"></div><div class="sq w"></div><div class="sq b"></div>
+
+<div class="sq w"></div><div class="sq b"></div>
+
+<div class="sq w">♜</div>
+
+<div class="sq b"></div>
+
+
+
+<!-- الصف 3 -->
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+
+
+<!-- الصف 2 -->
+
+<div class="sq w"></div><div class="sq b"></div><div class="sq w"></div><div class="sq b"></div>
+
+<div class="sq w"></div><div class="sq b"></div>
+
+<div class="sq w">♛</div>
+
+<div class="sq b">♔</div>
+
+
+
+<!-- الصف 1 -->
+
+<div class="sq b"></div><div class="sq w"></div><div class="sq b"></div><div class="sq w"></div>
+
+<div class="sq b"></div>
+
+<div class="sq w">♜</div>
+
+<div class="sq b"></div><div class="sq w"></div>
+
+
+
+</div>
+
+
+
+<p style="text-align:center;font-size:18px">
+
+
+
+🚨 وضعية كش مات
+
+
+
+<br><br>
+
+
+
+♔ الملك الأبيض في h2
+
+
+
+<br>
+
+
+
+♛ الوزير الأسود في g2
+
+
+
+<br>
+
+
+
+♜ القلعة السوداء في g3
+
+
+
+<br>
+
+
+
+♜ القلعة السوداء في f1
+
+
+
+<br><br>
+
+
+
+🔴 المربع الأحمر يمثل الملك المحاصر.
+
+
+
+<br>
+
+
+
+🏆 لا توجد أي حركة قانونية للهرب، لذلك هذه كش مات.
+
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+<section>
+
+<h2>فوائد الشطرنج 🧠</h2>
+
+<div class="grid">
+
+<div class="card" onclick="this.innerHTML='🎯 يساعد على رفع مستوى التركيز والانتباه.'">اضغطي لاكتشاف الفائدة 1</div>
+
+<div class="card" onclick="this.innerHTML='🧠 يقوي الذاكرة ويعزز التذكر.'">اضغطي لاكتشاف الفائدة 2</div>
+
+<div class="card" onclick="this.innerHTML='♟️ ينمي التفكير الاستراتيجي والتخطيط.'">اضغطي لاكتشاف الفائدة 3</div>
+
+<div class="card" onclick="this.innerHTML='💡 يعزز حل المشكلات واتخاذ القرارات.'">اضغطي لاكتشاف الفائدة 4</div>
+
+<div class="card" onclick="this.innerHTML='🚀 يزيد الثقة بالنفس وتحمل المسؤولية.'">اضغطي لاكتشاف الفائدة 5</div>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<h2>الشطرنج والذكاء الاصطناعي 🤖</h2>
+
+<div class="card" onclick="toggleAI()">
+
+اضغطي هنا لاستكشاف العلاقة بين الشطرنج والذكاء الاصطناعي
+
+</div>
+
+<div id="ai" class="hidden">
+
+<div class="card">💻 تتعلم الحواسيب من تحليل ملايين الاحتمالات.</div>
+
+<div class="card">👨‍💻 يستخدم الشطرنج في تعليم البرمجة والمنطق.</div>
+
+<div class="card">🤖 من أشهر الأنظمة: Deep Blue و AlphaZero.</div>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<h2>اختبار تفاعلي 🏆</h2>
+
+<div class="quizbox">
+
+<p id="q"></p>
+
+<div id="answers"></div>
+
+<p id="score"></p>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<h2>شهادة مفكر استراتيجي 📜</h2>
+
+<input id="name" placeholder="اكتبي اسمك">
+
+<br><br>
+
+<button onclick="certificate()">إنشاء الشهادة</button>
+
+<div class="cert hidden" id="cert">
+
+<h1>🏅 شهادة مفكر استراتيجي</h1>
+
+<p>تُمنح إلى</p>
+
+<h2 id="student"></h2>
+
+<p>لإتمام تجربة Chess Kingdom بنجاح</p>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+© 2026 جميع الحقوق محفوظة<br>
+
+تصميم وتطوير: Sahar
+
+</footer>
+
+
+
+<script>
+
+  function showHistory(title,text){
+
+document.getElementById("historyTitle").innerHTML=title;
+
+document.getElementById("historyText").innerHTML=text;
+
+}
+
+function showMateBoard(){
+
+document.getElementById("mateBoard").classList.toggle("hidden");
+
+}
+
+function piece(t,d){document.getElementById('pieceTitle').innerHTML=t;document.getElementById('pieceInfo').innerHTML=d;}
+
+function toggleAI(){document.getElementById('ai').classList.toggle('hidden');}
+
+
+
+const quiz=[
+
+["ما أقوى قطعة؟",["الوزير","الفيل","الجندي"],0],
+
+["كم عدد مربعات الرقعة؟",["32","64","16"],1],
+
+["من يتحرك بشكل L؟",["الحصان","الفيل","الملك"],0],
+
+["ما الهدف من اللعبة؟",["الكش مات","جمع القطع","التعادل"],0],
+
+["كم لاعباً يلعب الشطرنج؟",["2","4","6"],0]
+
+];
+
+let i=0,s=0;
+
+function loadQ(){
+
+if(i>=quiz.length){
+
+document.getElementById('q').innerHTML="انتهى الاختبار";
+
+document.getElementById('answers').innerHTML="";
+
+document.getElementById('score').innerHTML="درجتك: "+s+" / "+quiz.length;
+
+document.getElementById('bar').style.width=(s/quiz.length*100)+"%";
+
+return;
+
+}
+
+document.getElementById('q').innerHTML=quiz[i][0];
+
+let h="";
+
+quiz[i][1].forEach((a,idx)=>{
+
+h+=`<button onclick="ans(${idx})">${a}</button> `;
+
+});
+
+document.getElementById('answers').innerHTML=h;
+
+}
+
+function ans(x){
+
+if(x===quiz[i][2]) s++;
+
+i++;
+
+document.getElementById('bar').style.width=(i/quiz.length*100)+"%";
+
+loadQ();
+
+}
+
+loadQ();
+
+
+
+function certificate(){
+
+let n=document.getElementById('name').value;
+
+if(!n)return alert('اكتبي الاسم');
+
+document.getElementById('student').innerHTML=n;
+
+document.getElementById('cert').classList.remove('hidden');
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
+
+
